@@ -4,6 +4,3 @@
 [submodule "paris2026"]
 	path = paris2026
 	url = https://github.com/corvinjs/paris2026
-[submodule "m1-room-changes"]
-	path = m1-room-changes
-	url = https://github.com/corvinjs/m1-room-changes

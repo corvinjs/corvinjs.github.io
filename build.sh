@@ -18,6 +18,15 @@ for dir in $(git config -f .gitmodules --get-regexp '\.path$' | cut -d' ' -f2); 
   mount[$dir]=/$dir
 done
 
+# Drop the output of removed submodules, which the CI cache would keep alive.
+for rev in _site/*/.rev; do
+  dir=${rev#_site/} dir=${dir%/.rev}
+  if [ -f "$rev" ] && [ -z "${mount[$dir]:-}" ]; then
+    echo "Remove $dir (no longer a submodule)"
+    rm -rf "_site/$dir"
+  fi
+done
+
 for dir in "${!mount[@]}"; do
   out="$PWD/_site${mount[$dir]%/}"
   rev=$(git rev-parse "HEAD:$dir")
